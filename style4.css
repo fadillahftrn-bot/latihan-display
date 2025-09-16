@@ -1,0 +1,46 @@
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #1e293b;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+    .menu a {
+      display: block;
+      color: #cbd5e1;
+      padding: 12px;
+      text-decoration: none;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      transition: background 0.2s;
+    }
+    .menu a:hover {
+      background: #334155;
+      color: #fff;
+    }
+    /* Konten utama */
+    .main {
+      flex: 1;
+      background: #f1f5f9;
+      padding: 20px;
+    }
+    .content {
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      min-height: 80vh;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }

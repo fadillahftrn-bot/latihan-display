@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator BMI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f1f5f9;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #1e293b;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      text-align: left;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #1e40af;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .desc {
+      margin-top: 8px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Kalkulator BMI</h2>
+    <label for="berat">Berat Badan (kg):</label>
+    <input type="number" id="berat" placeholder="Masukkan berat badan">
+
+    <label for="tinggi">Tinggi Badan (cm):</label>
+    <input type="number" id="tinggi" placeholder="Masukkan tinggi badan">
+
+    <button onclick="hitungBMI()">Hitung BMI</button>
+
+    <div class="result" id="result"></div>
+    <div class="desc" id="desc"></div>
+  </div>
+
+  <script>
+    function hitungBMI() {
+      let berat = parseFloat(document.getElementById("berat").value);
+      let tinggi = parseFloat(document.getElementById("tinggi").value) / 100; // ubah cm ke meter
+
+      if (isNaN(berat) || isNaN(tinggi) || tinggi <= 0) {
+        document.getElementById("result").innerText = "Input tidak valid!";
+        document.getElementById("desc").innerText = "";
+        return;
+      }
+
+      let bmi = (berat / (tinggi * tinggi)).toFixed(1);
+      let keterangan = "";
+
+      if (bmi < 18.5) {
+        keterangan = "Kurus";
+      } else if (bmi >= 18.5 && bmi < 24.9) {
+        keterangan = "Normal";
+      } else if (bmi >= 25 && bmi < 29.9) {
+        keterangan = "Gemuk";
+      } else {
+        keterangan = "Obesitas";
+      }
+
+      document.getElementById("result").innerText = "BMI Anda: " + bmi;
+      document.getElementById("desc").innerText = "Kategori: " + keterangan;
+    }
+  </script>
+</body>
+</html>

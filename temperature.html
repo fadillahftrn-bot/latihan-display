@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Kosong</title>
+   <link rel="stylesheet" href="style4.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>DASHBOARD</h2>
+    <div class="menu">
+      <a href="#" onclick="showContent('home')">🏠 Home</a>
+      <a href="#" onclick="showContent('profile')">👤 About</a>
+      <a href="#" onclick="showContent('settings')">⚙️ Services</a>
+      <a href="#" onclick="showContent('logout')">🚪 Contact</a>
+    </div>
+  </div>
+   <!-- Konten utama -->
+  <div class="container">
+    <h1>Penghitung Suhu</h1>
+    <div class="input-group">
+      <label for="celcius">Suhu dalam Celcius:</label>
+      <input type="number" id="celcius" placeholder="Masukkan suhu dalam °C" />
+    </div>
+    <button id="convertBtn">Konversi</button>
+
+    <div class="result" id="result">
+      <!-- Hasil konversi akan muncul di sini -->
+    </div>
+  </div>
+
+  <script src="suhu.js"></script>
+</body>
+</html>
